@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sean Andrie Delfin Gadingan — CV</title>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1a18;
+    --muted: #5a5a54;
+    --rule: #c8c4b8;
+    --accent: #1a1a18;
+    --bg: #faf9f6;
+    --paper: #ffffff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    font-family: 'EB Garamond', Georgia, serif;
+    color: var(--ink);
+    min-height: 100vh;
+    padding: 2rem 1rem 4rem;
+  }
+
+  /* Print button */
+  .print-bar {
+    max-width: 760px;
+    margin: 0 auto 1.5rem;
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  .print-btn {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    background: var(--ink);
+    color: #faf9f6;
+    border: none;
+    padding: 0.55rem 1.2rem;
+    cursor: pointer;
+    transition: opacity 0.15s;
+  }
+  .print-btn:hover { opacity: 0.75; }
+
+  /* Paper */
+  .resume {
+    max-width: 760px;
+    margin: 0 auto;
+    background: var(--paper);
+    padding: 3rem 3.5rem;
+    box-shadow: 0 2px 24px rgba(0,0,0,0.07);
+  }
+
+  /* Header */
+  .header { text-align: center; margin-bottom: 1.8rem; }
+  .header h1 {
+    font-size: 2rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    line-height: 1.1;
+    margin-bottom: 0.4rem;
+  }
+  .header .title {
+    font-size: 0.95rem;
+    font-style: italic;
+    color: var(--muted);
+    margin-bottom: 0.5rem;
+  }
+  .header .contact {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--muted);
+    letter-spacing: 0.03em;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.3rem 1rem;
+  }
+  .header .contact a { color: var(--muted); text-decoration: none; }
+  .header .contact a:hover { color: var(--ink); }
+  .header .contact span { color: var(--rule); }
+
+  /* Sections */
+  section { margin-bottom: 1.6rem; }
+
+  .section-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 0.3rem;
+    margin-bottom: 1rem;
+  }
+
+  /* Entry */
+  .entry { margin-bottom: 1.1rem; }
+  .entry:last-child { margin-bottom: 0; }
+
+  .entry-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.2rem;
+    margin-bottom: 0.1rem;
+  }
+  .entry-title {
+    font-size: 1rem;
+    font-weight: 600;
+  }
+  .entry-date {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .entry-sub {
+    font-size: 0.9rem;
+    color: var(--muted);
+    font-style: italic;
+    margin-bottom: 0.4rem;
+  }
+
+  ul {
+    padding-left: 1.1rem;
+    list-style: none;
+  }
+  ul li {
+    font-size: 0.92rem;
+    line-height: 1.55;
+    margin-bottom: 0.3rem;
+    position: relative;
+  }
+  ul li::before {
+    content: '—';
+    position: absolute;
+    left: -1.1rem;
+    color: var(--rule);
+    font-weight: 400;
+  }
+
+  strong { font-weight: 600; }
+
+  /* Education inline coursework */
+  .coursework {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--muted);
+    margin-top: 0.2rem;
+    letter-spacing: 0.01em;
+  }
+
+  /* Skills */
+  .skills-grid { display: flex; flex-direction: column; gap: 0.3rem; }
+  .skill-row { font-size: 0.9rem; line-height: 1.5; }
+  .skill-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-right: 0.4rem;
+  }
+
+  /* Print styles */
+  @media print {
+    body { background: white; padding: 0; }
+    .print-bar { display: none; }
+    .resume {
+      box-shadow: none;
+      padding: 1.8cm 1.8cm;
+      max-width: 100%;
+    }
+    .header h1 { font-size: 1.7rem; }
+    a { color: inherit !important; text-decoration: none !important; }
+    section { page-break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<div class="print-bar">
+  <button class="print-btn" onclick="window.print()">⌘ Print / Save as PDF</button>
+</div>
+
+<div class="resume">
+
+  <div class="header">
+    <h1>Sean Andrie Delfin Gadingan</h1>
+    <div class="title">ML / Software Engineer &nbsp;·&nbsp; Software Development Student @ 42 Abu Dhabi</div>
+    <div class="contact">
+      <span>Abu Dhabi, UAE</span>
+      <span>·</span>
+      <a href="mailto:seanandriegadingan@gmail.com">seanandriegadingan@gmail.com</a>
+      <span>·</span>
+      <a href="http://linkedin.com/in/sean-andrie-gadingan-703620297" target="_blank">LinkedIn</a>
+      <span>·</span>
+      <a href="https://github.com/SeanAndrie" target="_blank">GitHub</a>
+      <span>·</span>
+      <a href="http://datascienceportfol.io/SeanGadingan" target="_blank">Portfolio</a>
+    </div>
+  </div>
+
+  <!-- Experience -->
+  <section>
+    <div class="section-title">Experience</div>
+    <div class="entry">
+      <div class="entry-header">
+        <div class="entry-title">AI Engineer Intern — Al Hathboor Bikal.AI (AHB.AI)</div>
+        <div class="entry-date">Jul – Oct 2024</div>
+      </div>
+      <div class="entry-sub">Sharjah, UAE</div>
+      <ul>
+        <li>Contributed to an end-to-end machine learning pipeline for automated glaucoma detection from retinal fundus images, targeting early-stage screening in clinical environments with limited specialist access.</li>
+        <li>Fine-tuned a MobileNetV3-Large backbone in PyTorch on ~8,770 retinal fundus images from the EyePACS-Light v2 dataset, achieving <strong>91% accuracy and 0.91 AUROC</strong> on the held-out test set for binary glaucoma classification.</li>
+        <li>Developed comprehensive data preprocessing, analysis, and augmentation pipelines — including random flips, contrast adjustments, and resolution normalisation — to improve model robustness against real-world image variability.</li>
+        <li>Designed and deployed a clinical-facing glaucoma detection application, integrating the trained model behind an inference API for real-time predictions from uploaded fundus images.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Education -->
+  <section>
+    <div class="section-title">Education</div>
+    <div class="entry">
+      <div class="entry-header">
+        <div class="entry-title">42 Abu Dhabi</div>
+        <div class="entry-date">Dec 2024 – Present</div>
+      </div>
+      <div class="entry-sub">Diploma in Software Engineering</div>
+      <div class="coursework">Relevant: C/C++, Network Administration, Graphics Programming, Unix Systems</div>
+    </div>
+    <div class="entry">
+      <div class="entry-header">
+        <div class="entry-title">Bath Spa University</div>
+      </div>
+      <div class="entry-sub">BSc Creative Computing — First Class Honours (GPA: 3.8)</div>
+      <div class="coursework">Relevant: Machine Learning, Advanced Programming, Research Methods, Emerging Technologies</div>
+    </div>
+  </section>
+
+  <!-- Hackathons -->
+  <section>
+    <div class="section-title">Hackathons</div>
+    <div class="entry">
+      <div class="entry-header">
+        <div class="entry-title">DataMind RecognAIze Hackathon — 2nd Place</div>
+        <div class="entry-date">Jun 2025</div>
+      </div>
+      <div class="entry-sub">42 Abu Dhabi</div>
+      <ul>
+        <li>Designed a face re-identification pipeline using InsightFace to extract 512-dimensional facial embeddings, then trained and benchmarked multiple Scikit-Learn classifiers to perform identity matching across varied lighting and pose conditions.</li>
+        <li>Enhanced raw embeddings by concatenating auxiliary signals — facial landmarks, estimated head pose, and detection confidence scores — to enrich identity representations and improve classifier discriminability.</li>
+        <li>Conducted systematic hyperparameter optimisation of Ridge Classifier and Linear SVM using Optuna across 10-fold stratified cross-validation, achieving a <strong>macro-F1 of 0.90</strong> with lightweight linear classifiers that require no GPU at inference time.</li>
+        <li>Validated embedding quality and identity separability via UMAP projection, confirming per-identity clustering and diagnosing failure modes in confusable identities.</li>
+      </ul>
+    </div>
+    <div class="entry">
+      <div class="entry-header">
+        <div class="entry-title">SambaNova Agentic AI Hackathon — 3rd Place</div>
+        <div class="entry-date">Jan 2025</div>
+      </div>
+      <div class="entry-sub">42 Abu Dhabi</div>
+      <ul>
+        <li>Developed <strong>Rihlat</strong>, a multi-agent AI assistant for Dubai public transport, powered by Llama 3.1-70B via the SambaNova API, enabling natural-language queries over complex real-world transit data.</li>
+        <li>Built a suite of 4 modular LangChain tools covering GTFS schedule querying, address geocoding via TomTom, turn-by-turn routing via Bing Maps, and temporal reasoning for timetable-aware journey planning.</li>
+        <li>Designed a dynamic prompt templating system generating well-structured SQL queries and structured API call payloads at runtime, enabling the agent to handle a wide range of transit queries without hardcoded logic.</li>
+        <li>Implemented zero-shot tool orchestration, allowing the agent to autonomously select and chain tools at inference time for flexible multi-step reasoning.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section>
+    <div class="section-title">Projects</div>
+
+    <div class="entry">
+      <div class="entry-header">
+        <div class="entry-title">libtensr — N-Dimensional Tensor Library in C</div>
+        <div class="entry-date">2025</div>
+      </div>
+      <ul>
+        <li>Designed a lightweight, dependency-free tensor library in pure C with stride-based row-major memory layout, automatic stride computation, and NumPy-style implicit broadcasting — targeting embedded systems and low-level ML inference engines.</li>
+        <li>Built a generic elementwise operation framework driven by user-defined callbacks, and developed multi-dimensional index iteration utilities for correct traversal of non-contiguous and transposed tensor views.</li>
+      </ul>
+    </div>
+
+    <div class="entry">
+      <div class="entry-header">
+        <div class="entry-title">DocuMate — RAG Document Q&amp;A Chatbot</div>
+        <div class="entry-date">2023–2024</div>
+      </div>
+      <ul>
+        <li>Built a RAG chatbot supporting PDF, DOCX, and TXT uploads using FAISS vector search and OpenAI embeddings to ground answers in source material and reduce hallucination risk on domain-specific documents.</li>
+        <li>Implemented a history-aware retrieval architecture that reformulates follow-up questions against prior conversation context before retrieval, enabling coherent multi-turn Q&amp;A; deployed on Streamlit Cloud with Firebase-backed session persistence.</li>
+      </ul>
+    </div>
+
+    <div class="entry">
+      <div class="entry-header">
+        <div class="entry-title">Structure-from-Motion with LightGlue</div>
+        <div class="entry-date">2023–2024</div>
+      </div>
+      <ul>
+        <li>Developed a Streamlit-based interactive tool for 3D point cloud reconstruction from unordered image datasets, integrating LightGlue with configurable feature matchers (SuperPoint, DISK) for keypoint extraction and cross-image correspondence matching.</li>
+        <li>Enabled GPU-accelerated reconstruction via Google Colab with automated tunnelled remote access, allowing users to offload compute-intensive triangulation steps without local GPU hardware.</li>
+      </ul>
+    </div>
+
+    <div class="entry">
+      <div class="entry-header">
+        <div class="entry-title">BukoShell — Unix Shell in C</div>
+        <div class="entry-date">2025</div>
+      </div>
+      <ul>
+        <li>Built a POSIX-compliant Bash-like shell in C from scratch with command parsing, environment variable expansion, pipelines, I/O redirections, heredocs, and process execution via <code>fork</code>/<code>execve</code>.</li>
+        <li>Added wildcard glob expansion, logical operators (<code>&amp;&amp;</code>, <code>||</code>), and subshell execution, extending expressiveness to support common real-world scripting patterns.</li>
+      </ul>
+    </div>
+
+    <div class="entry">
+      <div class="entry-header">
+        <div class="entry-title">FdF — 3D Wireframe Renderer</div>
+        <div class="entry-date">2024</div>
+      </div>
+      <ul>
+        <li>Developed a real-time interactive 3D wireframe renderer in C using MiniLibX with isometric and perspective projection modes, affine transformation matrices for translation, rotation, and scaling, and dynamic colour gradients mapped to elevation values.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section>
+    <div class="section-title">Skills</div>
+    <div class="skills-grid">
+      <div class="skill-row"><span class="skill-label">Languages</span> Python, C, C++</div>
+      <div class="skill-row"><span class="skill-label">Frameworks</span> PyTorch, Scikit-Learn, TensorFlow, NumPy, Pandas, XGBoost, LangChain, Streamlit, Firebase, FAISS, SQL, Git</div>
+      <div class="skill-row"><span class="skill-label">ML</span> Neural Networks, Generative AI, Computer Vision, Transfer Learning, Classification &amp; Regression, Data Analysis, Visualization</div>
+    </div>
+  </section>
+
+</div>
+</body>
+</html>
