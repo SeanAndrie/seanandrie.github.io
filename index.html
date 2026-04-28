@@ -1,18 +1,36 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Sean Andrie Delfin Gadingan — CV</title>
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-  :root {
+  :root[data-theme="light"] {
     --ink: #1a1a18;
     --muted: #5a5a54;
     --rule: #c8c4b8;
     --accent: #1a1a18;
     --bg: #faf9f6;
     --paper: #ffffff;
+    --btn-bg: #1a1a18;
+    --btn-fg: #faf9f6;
+    --toggle-track: #c8c4b8;
+    --toggle-thumb: #ffffff;
+    --toggle-icon: "☀";
+  }
+
+  :root[data-theme="dark"] {
+    --ink: #e8e6df;
+    --muted: #9a9890;
+    --rule: #3a3a36;
+    --accent: #e8e6df;
+    --bg: #141412;
+    --paper: #1e1e1a;
+    --btn-bg: #e8e6df;
+    --btn-fg: #141412;
+    --toggle-track: #3a3a36;
+    --toggle-thumb: #e8e6df;
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -23,27 +41,80 @@
     color: var(--ink);
     min-height: 100vh;
     padding: 2rem 1rem 4rem;
+    transition: background 0.3s ease, color 0.3s ease;
   }
 
-  /* Print button */
+  /* Top bar */
   .print-bar {
     max-width: 760px;
     margin: 0 auto 1.5rem;
     display: flex;
-    justify-content: flex-end;
+    justify-content: space-between;
+    align-items: center;
   }
 
+  /* Dark mode toggle */
+  .theme-toggle {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .toggle-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    transition: color 0.3s ease;
+  }
+
+  .toggle-track {
+    position: relative;
+    width: 2.4rem;
+    height: 1.25rem;
+    background: var(--toggle-track);
+    border-radius: 999px;
+    transition: background 0.3s ease;
+    flex-shrink: 0;
+  }
+
+  .toggle-thumb {
+    position: absolute;
+    top: 0.18rem;
+    left: 0.18rem;
+    width: 0.88rem;
+    height: 0.88rem;
+    background: var(--toggle-thumb);
+    border-radius: 50%;
+    transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), background 0.3s ease;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.25);
+  }
+
+  [data-theme="dark"] .toggle-thumb {
+    transform: translateX(1.15rem);
+  }
+
+  .toggle-icon {
+    font-size: 0.85rem;
+    line-height: 1;
+    transition: opacity 0.2s;
+  }
+
+  /* Print button */
   .print-btn {
     font-family: 'DM Mono', monospace;
     font-size: 0.72rem;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    background: var(--ink);
-    color: #faf9f6;
+    background: var(--btn-bg);
+    color: var(--btn-fg);
     border: none;
     padding: 0.55rem 1.2rem;
     cursor: pointer;
-    transition: opacity 0.15s;
+    transition: opacity 0.15s, background 0.3s ease, color 0.3s ease;
   }
   .print-btn:hover { opacity: 0.75; }
 
@@ -54,6 +125,11 @@
     background: var(--paper);
     padding: 3rem 3.5rem;
     box-shadow: 0 2px 24px rgba(0,0,0,0.07);
+    transition: background 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  [data-theme="dark"] .resume {
+    box-shadow: 0 2px 24px rgba(0,0,0,0.35);
   }
 
   /* Header */
@@ -70,6 +146,7 @@
     font-style: italic;
     color: var(--muted);
     margin-bottom: 0.5rem;
+    transition: color 0.3s ease;
   }
   .header .contact {
     font-family: 'DM Mono', monospace;
@@ -80,10 +157,11 @@
     flex-wrap: wrap;
     justify-content: center;
     gap: 0.3rem 1rem;
+    transition: color 0.3s ease;
   }
-  .header .contact a { color: var(--muted); text-decoration: none; }
+  .header .contact a { color: var(--muted); text-decoration: none; transition: color 0.2s; }
   .header .contact a:hover { color: var(--ink); }
-  .header .contact span { color: var(--rule); }
+  .header .contact span { color: var(--rule); transition: color 0.3s ease; }
 
   /* Sections */
   section { margin-bottom: 1.6rem; }
@@ -97,6 +175,7 @@
     border-bottom: 1px solid var(--rule);
     padding-bottom: 0.3rem;
     margin-bottom: 1rem;
+    transition: color 0.3s ease, border-color 0.3s ease;
   }
 
   /* Entry */
@@ -120,12 +199,14 @@
     font-size: 0.7rem;
     color: var(--muted);
     white-space: nowrap;
+    transition: color 0.3s ease;
   }
   .entry-sub {
     font-size: 0.9rem;
     color: var(--muted);
     font-style: italic;
     margin-bottom: 0.4rem;
+    transition: color 0.3s ease;
   }
 
   ul {
@@ -144,17 +225,18 @@
     left: -1.1rem;
     color: var(--rule);
     font-weight: 400;
+    transition: color 0.3s ease;
   }
 
   strong { font-weight: 600; }
 
-  /* Education inline coursework */
   .coursework {
     font-family: 'DM Mono', monospace;
     font-size: 0.7rem;
     color: var(--muted);
     margin-top: 0.2rem;
     letter-spacing: 0.01em;
+    transition: color 0.3s ease;
   }
 
   /* Skills */
@@ -167,6 +249,7 @@
     text-transform: uppercase;
     color: var(--muted);
     margin-right: 0.4rem;
+    transition: color 0.3s ease;
   }
 
   /* Print styles */
@@ -187,6 +270,13 @@
 <body>
 
 <div class="print-bar">
+  <div class="theme-toggle" onclick="toggleTheme()" role="button" aria-label="Toggle dark mode" tabindex="0">
+    <span class="toggle-icon" id="toggle-icon">☀️</span>
+    <div class="toggle-track">
+      <div class="toggle-thumb"></div>
+    </div>
+    <span class="toggle-label" id="toggle-label">Light</span>
+  </div>
   <button class="print-btn" onclick="window.print()">⌘ Print / Save as PDF</button>
 </div>
 
@@ -347,5 +437,33 @@
   </section>
 
 </div>
+
+<script>
+  function toggleTheme() {
+    const html = document.documentElement;
+    const isDark = html.getAttribute('data-theme') === 'dark';
+    const newTheme = isDark ? 'light' : 'dark';
+    html.setAttribute('data-theme', newTheme);
+    document.getElementById('toggle-icon').textContent = newTheme === 'dark' ? '🌙' : '☀️';
+    document.getElementById('toggle-label').textContent = newTheme === 'dark' ? 'Dark' : 'Light';
+    localStorage.setItem('cv-theme', newTheme);
+  }
+
+  // Keyboard support
+  document.querySelector('.theme-toggle').addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleTheme(); }
+  });
+
+  // Persist preference
+  const saved = localStorage.getItem('cv-theme');
+  const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+  const initial = saved || (prefersDark ? 'dark' : 'light');
+  if (initial === 'dark') {
+    document.documentElement.setAttribute('data-theme', 'dark');
+    document.getElementById('toggle-icon').textContent = '🌙';
+    document.getElementById('toggle-label').textContent = 'Dark';
+  }
+</script>
+
 </body>
 </html>
