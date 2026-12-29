@@ -26,7 +26,7 @@
     root.dataset.theme = theme;
 
     if (themeMeta) {
-      themeMeta.setAttribute("content", theme === "dark" ? "#101822" : "#f4f5f7");
+      themeMeta.setAttribute("content", theme === "dark" ? "#252525" : "#ffffff");
     }
 
     if (toggle) {

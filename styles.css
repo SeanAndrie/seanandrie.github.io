@@ -41,29 +41,33 @@
 :root {
   color-scheme: light;
 
-  --bg: #f4f5f7;
-  --surface: #ffffff;
-  --panel: #eef0f4;
+  --bg: #ffffff;
+  --surface: #f5f5f5;
+  --panel: #f3f3f3;
 
-  --ink: #1f2937;
-  --heading: #283850;
-  --muted: #4b5563;
-  --muted-2: #5b6470;
+  --ink: #252525;
+  --heading: #252525;
+  --muted: #595959;
+  --muted-2: #6e6e6e;
 
-  --rule: #d9dce1;
-  --rule-strong: #b9c1cc;
+  --rule: #dedede;
+  --rule-strong: #a6a6a6;
 
-  --accent: #c2410c;
-  --accent-hover: #9a3412;
+  --accent: #252525;
+  --accent-hover: #000000;
   --on-accent: #ffffff;
 
-  --button-bg: #283850;
-  --button-bg-hover: #1f2937;
+  --button-bg: #252525;
+  --button-bg-hover: #000000;
   --button-fg: #ffffff;
 
-  --selection-bg: #283850;
+  --selection-bg: #252525;
   --selection-fg: #ffffff;
-  --header-bg: rgba(244, 245, 247, 0.88);
+  --header-bg: rgba(255, 255, 255, 0.88);
+
+  --callout-bg: #252525;
+  --callout-fg: #ffffff;
+  --callout-muted: #c9c9c9;
 
   --font-serif: "EB Garamond", Georgia, "Times New Roman", serif;
   --font-mono: "DM Mono", ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
@@ -76,29 +80,33 @@
 :root[data-theme="dark"] {
   color-scheme: dark;
 
-  --bg: #101822;
-  --surface: #16212f;
-  --panel: #1b2838;
+  --bg: #252525;
+  --surface: #2e2e2e;
+  --panel: #333333;
 
-  --ink: #e8edf4;
-  --heading: #f4f5f7;
-  --muted: #a8b3c1;
-  --muted-2: #92a0b1;
+  --ink: #f5f5f5;
+  --heading: #ffffff;
+  --muted: #c9c9c9;
+  --muted-2: #a6a6a6;
 
-  --rule: #2c3b4d;
-  --rule-strong: #465970;
+  --rule: #3d3d3d;
+  --rule-strong: #6b6b6b;
 
-  --accent: #fb923c;
-  --accent-hover: #fdba74;
-  --on-accent: #111923;
+  --accent: #f5f5f5;
+  --accent-hover: #ffffff;
+  --on-accent: #252525;
 
-  --button-bg: #f4f5f7;
+  --button-bg: #f5f5f5;
   --button-bg-hover: #ffffff;
-  --button-fg: #101822;
+  --button-fg: #252525;
 
-  --selection-bg: #fb923c;
-  --selection-fg: #101822;
-  --header-bg: rgba(16, 24, 34, 0.88);
+  --selection-bg: #ffffff;
+  --selection-fg: #252525;
+  --header-bg: rgba(37, 37, 37, 0.88);
+
+  --callout-bg: #f5f5f5;
+  --callout-fg: #252525;
+  --callout-muted: #595959;
 }
 
 /* --------------------------------------------------------------------------
@@ -816,6 +824,26 @@ em {
   font-size: clamp(1.85rem, 2.6vw, 2.25rem);
 }
 
+.work-item--featured .work-result {
+  margin-top: 0.2rem;
+  padding: clamp(1rem, 1.7vw, 1.35rem) clamp(1rem, 1.7vw, 1.35rem) clamp(1.05rem, 1.8vw, 1.4rem);
+  border: 0;
+  border-radius: 2px;
+  background: var(--callout-bg);
+  color: var(--callout-fg);
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.work-item--featured .result-label,
+.work-item--featured .result-value,
+.work-item--featured .result-arrow {
+  color: var(--callout-fg);
+}
+
+.work-item--featured .result-caption {
+  color: var(--callout-muted);
+}
+
 .work-more {
   display: flex;
   flex-wrap: wrap;
@@ -1365,6 +1393,12 @@ em {
     margin-bottom: 0.45rem;
   }
 
+  .work-item--featured .work-result {
+    margin-top: 0;
+    padding: 1.1rem 1.2rem 1.15rem;
+    border-top: 0;
+  }
+
   .about-grid {
     grid-template-columns: minmax(0, 1fr);
     gap: 2.25rem;
@@ -1494,6 +1528,10 @@ em {
 
   .work-item--featured .result-value {
     font-size: 1.85rem;
+  }
+
+  .work-item--featured .work-result {
+    padding: 1rem 1.1rem 1.05rem;
   }
 
   .cert-list {
