@@ -558,6 +558,18 @@ em {
   color: var(--on-accent);
 }
 
+.button--outline {
+  border-color: var(--button-bg);
+  background: transparent;
+  color: var(--ink);
+}
+
+.button--outline:hover {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
 .button .icon {
   width: 0.8rem;
   height: 0.8rem;
